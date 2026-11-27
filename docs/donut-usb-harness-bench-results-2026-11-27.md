@@ -33,14 +33,15 @@ Full offline suite on this tree: **271/271 pass** (Python 3.12, capstone 5.0.9).
 |---|---|---|
 | Sacrificial USB-A cable | becomes the 3-wire harness | to be acquired |
 | Multimeter with continuity/Ω mode | all proofs below | to be confirmed |
-| USB-A breakout/tester board (recommended) | reliable host-end pin identification without trusting wire colors | to be acquired |
+| USB-A breakout/tester board (optional) | host-end pin identification; **not required**: pins can be mapped by probing the four blades inside the plug's mating face (unplugged, logo up: pin 1 VBUS left → pin 4 GND right) with meter continuity to the stripped wires | not needed |
+| Scrap 2-mm-pitch header or junk board (bench fixture only, **never an Echo**) | demonstrating stable contact + off-target guard geometry | to be acquired if none at hand |
 | Heat-shrink or tape | individual insulation of the cut VBUS conductor | to be acquired |
 | 2-mm-pitch pogo pins or header + spacer material | fixture contacts and off-target guard (geometry provisional until Phase H2 photo) | optional at this stage |
 
 **Procedure — record every reading; never assume:**
 
 1. **Cut VBUS.** Cut the red conductor at the host-connector end of the sacrificial cable. Sleeve or tape **each** cut end individually. Record location.
-2. **Identify host pins** with the breakout board: USB-A pin 1 = VBUS (now cut), 2 = D−, 3 = D+, 4 = GND. Wire colors are recorded for reproducibility only; identity comes from the breakout board, not the color.
+2. **Identify host pins without a breakout board:** with the plug unplugged, hold it logo-up; the four blades left→right are pin 1 = VBUS, 2 = D−, 3 = D+, 4 = GND. Meter continuity from each blade to each stripped wire to establish the true mapping. Wire colors are recorded for reproducibility only; identity comes from the blade probing, not the color. Optional cross-check before cutting: individually tape all stripped ends, plug into a host port, briefly verify ~5 V between the pin-1 and pin-4 wires, unplug again.
 3. **Continuity:** measure host pin ↔ harness contact for GND, D−, D+. Each must be ≤ 5 Ω (tool default).
 4. **C2 VBUS isolation:** measure cut-VBUS pin ↔ each of the three contacts. All must read open (no beep; or ≥ 1 MΩ). Any low reading means a mistake — stop and rebuild.
 5. **Short check:** measure pairwise between the three contacts (GND↔D−, GND↔D+, D−↔D+). All must be ≥ 10 kΩ.
